@@ -1883,6 +1883,75 @@
  .ezy-weekly-best { grid-column: 1 / -1; }
  .ezy-weekly-action a { width: 100%; box-sizing: border-box; font-size: 16px; padding: 17px 14px; }
 }
+
+/* Responsive pricing fine print. */
+.ezy-pricing-terms { margin-top: 30px; border: 1px solid #d2e4dc; border-radius: 16px; background: rgba(255,255,255,.65); color: #425c68; }
+.ezy-pricing-terms summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 24px; cursor: pointer; color: #123044; font-weight: 750; font-size: 17px; }
+.ezy-pricing-terms summary::-webkit-details-marker { display: none; }
+.ezy-pricing-terms summary::after { content: '+'; font-size: 25px; font-weight: 500; color: #007f68; }
+.ezy-pricing-terms[open] summary::after { content: '−'; }
+.ezy-pricing-terms-content { padding: 0 24px 24px; }
+.ezy-pricing-terms h4 { font-size: 16px; color: #173544; margin: 0 0 16px; }
+.ezy-pricing-terms ul { margin: 0; padding-left: 23px; display: grid; gap: 15px; font-size: 15px; line-height: 1.7; }
+.ezy-pricing-terms strong { color: #173544; }
+/* Six full, attributed Google reviews; no text clamping. */
+.ezy-review-track { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 48px) / 3); gap: 24px; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; padding: 8px 0 20px; }
+.ezy-review-track::-webkit-scrollbar { display: none; }
+.ezy-review-slide { scroll-snap-align: start; min-width: 0; display: flex; flex-direction: column; padding: 26px; }
+.ezy-review-slide::before { display: none; }
+.ezy-review-slide:hover { transform: none; }
+.ezy-review-person { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
+.ezy-review-person h3 { font-size: 17px; line-height: 1.4; letter-spacing: -.015em; margin: 0 0 3px; color: #123044; }
+.ezy-review-person .ezy-hp-review-avatar { flex-shrink: 0; width: 42px; height: 42px; font-size: 15px; }
+.ezy-review-person .ezy-hp-review-source { margin-left: auto; flex-shrink: 0; font-size: 27px; }
+.ezy-review-label { font-size: 13px; color: #627982; }
+.ezy-review-rating { color: #d79300; font-size: 21px; letter-spacing: 2px; margin-bottom: 14px; }
+.ezy-review-slide blockquote { margin: 0 0 22px; }
+.ezy-review-slide blockquote p { font-size: 16px; font-style: normal; line-height: 1.75; color: #385464; margin: 0; white-space: pre-line; overflow: visible; display: block; -webkit-line-clamp: unset; }
+.ezy-review-original { margin-top: auto; color: #007f68; font-weight: 650; font-size: 14px; text-underline-offset: 4px; }
+.ezy-review-controls { display: flex; align-items: center; justify-content: center; gap: 22px; margin-top: 5px; }
+.ezy-review-control { background: #fff; border: 1px solid #c8ded5; border-radius: 9px; color: #173c43; font: inherit; font-size: 14px; font-weight: 700; min-height: 44px; padding: 10px 18px; cursor: pointer; }
+.ezy-review-control:disabled { opacity: .4; cursor: default; }
+.ezy-review-pagination { display: grid; justify-items: center; gap: 8px; }
+.ezy-review-dots { display: flex; gap: 5px; }
+.ezy-review-dots button { border: 0; background: transparent; width: 24px; height: 24px; padding: 7px; cursor: pointer; }
+.ezy-review-dots button::before { content: ''; display: block; width: 10px; height: 10px; background: #cadbd3; border-radius: 50%; }
+.ezy-review-dots button[aria-current="true"]::before { background: #007f68; }
+.ezy-review-position { font-size: 12px; color: #617a80; }
+.ezy-review-footer { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 22px; margin-top: 20px; font-size: 14px; }
+.ezy-review-footer a { color: #007f68; font-weight: 650; }
+.ezy-review-autoplay { border: 0; background: transparent; padding: 10px; color: #526c77; text-decoration: underline; text-underline-offset: 4px; font: inherit; cursor: pointer; }
+/* Brief, dismissible mobile-only offer; no desktop popup or blocking backdrop. */
+.ezy-mobile-offer[hidden] { display: none; }
+.ezy-mobile-offer { display: none; }
+@media (min-width: 781px) and (max-width: 1050px) { .ezy-review-track { grid-auto-columns: calc((100% - 24px) / 2); } }
+@media (max-width: 780px) {
+ .ezy-pricing-terms { margin-top: 22px; border-radius: 12px; }
+ .ezy-pricing-terms summary { padding: 16px 18px; font-size: 16px; }
+ .ezy-pricing-terms-content { padding: 0 18px 20px; }
+ .ezy-pricing-terms ul { font-size: 14px; gap: 14px; }
+ .ezy-pricing-terms h4 { font-size: 15px; }
+ .ezy-review-track { grid-auto-columns: 100%; gap: 18px; }
+ .ezy-review-slide { padding: 24px; }
+ .ezy-review-controls { gap: 10px; }
+ .ezy-review-control { padding: 10px 12px; }
+ .ezy-review-dots { gap: 0; }
+ .ezy-review-dots button { width: 22px; height: 24px; padding: 6px; }
+ .ezy-mobile-offer { position: fixed; display: block; z-index: 1200; bottom: calc(92px + env(safe-area-inset-bottom, 0px)); left: 16px; right: 16px; max-width: 440px; margin-inline: auto; border: 2px solid #00876a; border-radius: 22px; padding: 24px; background: linear-gradient(135deg,#e2f7ed,#fffdf1); box-shadow: 0 18px 65px #0a352855; animation: ezy-offer-enter .3s ease-out both; }
+ .ezy-mobile-offer-close { position: absolute; top: 5px; right: 5px; min-width: 44px; min-height: 44px; font-size: 27px; line-height: 1; border: 0; background: transparent; color: #173e38; cursor: pointer; }
+ .ezy-mobile-offer-label { display: inline-block; color: #443500; background: #ffdf79; padding: 6px 12px; font-size: 12px; font-weight: 800; border-radius: 99px; margin-bottom: 14px; }
+ .ezy-mobile-offer h2 { font-size: 23px; line-height: 1.25; margin: 0 0 8px; color: #123044; }
+ .ezy-mobile-offer-duration { font-size: 15px; color: #4f6a72; margin: 0 0 16px; }
+ .ezy-mobile-offer-price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px; margin-bottom: 14px; }
+ .ezy-mobile-offer-price del { color: #657c80; font-size: 23px; text-decoration-thickness: 2px; }
+ .ezy-mobile-offer-price strong { color: #007d60; font-size: 48px; line-height: 1.1; letter-spacing: -2px; }
+ .ezy-mobile-offer-price span { color: #007d60; font-size: 16px; font-weight: 800; }
+ .ezy-mobile-offer-link { display: block; padding: 13px 16px; background: #007f68; border-radius: 10px; text-align: center; color: white; font-weight: 750; font-size: 16px; text-decoration: none; }
+ .ezy-offer-highlight { outline: 4px solid #efc65b; outline-offset: 4px; }
+}
+@keyframes ezy-offer-enter { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) { .ezy-mobile-offer { animation: none; } }
+
 </style>
 </head>
 <body>
@@ -1951,6 +2020,20 @@
                         <p class="ezy-hp-package-note"></p>
                     </article>
                 </div>
+
+                <details class="ezy-pricing-terms" open>
+                    <summary>Terms &amp; Conditions</summary>
+                    <div class="ezy-pricing-terms-content">
+                        <h4>How it works &amp; the fine print:</h4>
+                        <ul>
+                            <li><strong>Same-Week Rule:</strong> Offer applies only when multiple lessons are scheduled and completed within the same calendar week.</li>
+                            <li><strong>Discount Application:</strong> You will pay the standard rate for your first lesson, and the total accumulated weekly discount will be automatically applied to your second (or third) lesson.</li>
+                            <li><strong>Cancellation Policy:</strong> We value our instructors' time. Any cancellations or reschedules with less than 24 hours' notice will immediately void the weekly discount for that week.</li>
+                            <li><strong>Availability:</strong> All lessons are subject to client and instructor schedule availability. Secure your slots early!</li>
+                        </ul>
+                    </div>
+                </details>
+
                 <div class="ezy-weekly" id="weekly-discounts" aria-labelledby="weekly-discounts-title">
                     <div class="ezy-weekly-heading">
                         <h3 id="weekly-discounts-title">Fast-Track Weekly Discounts</h3>
@@ -1976,6 +2059,19 @@
                             <p class="ezy-weekly-save">Save $30 total</p>
                         </article>
                     </div>
+
+                <details class="ezy-pricing-terms" open>
+                    <summary>Terms &amp; Conditions</summary>
+                    <div class="ezy-pricing-terms-content">
+                        <h4>How it works &amp; the fine print:</h4>
+                        <ul>
+                            <li><strong>Same-Week Rule:</strong> Offer applies only when multiple lessons are scheduled and completed within the same calendar week.</li>
+                            <li><strong>Discount Application:</strong> You will pay the standard rate for your first lesson, and the total accumulated weekly discount will be automatically applied to your second (or third) lesson.</li>
+                            <li><strong>Cancellation Policy:</strong> We value our instructors' time. Any cancellations or reschedules with less than 24 hours' notice will immediately void the weekly discount for that week.</li>
+                            <li><strong>Availability:</strong> All lessons are subject to client and instructor schedule availability. Secure your slots early!</li>
+                        </ul>
+                    </div>
+                </details>
                 </div>
             </div>
         </section>
@@ -2187,25 +2283,51 @@
                     <h2>Real Stories From Local Students Who Passed First Try</h2>
                     <p>Join over 800 proud local drivers who earned their Victorian licence with Ezy Keys.</p>
                 </div>
-                <div class="ezy-hp-testimonials-grid">
-                    <article class="ezy-hp-testimonial">
-                        <div class="ezy-hp-review-top"><span class="ezy-hp-review-avatar">P</span><span class="ezy-hp-review-source">G</span></div>
-                        <div class="ezy-hp-stars">⭐⭐⭐⭐⭐</div>
-                        <p>"Thanks so much Ezy Keys, few lessons and got full licence in first attempt, I would like to recommend everyone for excellent driving lessons thanks."</p>
-                        <div class="ezy-hp-author">— Pooja Sharma (Google Review)</div>
-                    </article>
-                    <article class="ezy-hp-testimonial">
-                        <div class="ezy-hp-review-top"><span class="ezy-hp-review-avatar">S</span><span class="ezy-hp-review-source">G</span></div>
-                        <div class="ezy-hp-stars">⭐⭐⭐⭐⭐</div>
-                        <p>"The best driving school 👍 Nice and humble guidance throughout all my sessions!"</p>
-                        <div class="ezy-hp-author">— Sandy Singh (Google Review)</div>
-                    </article>
-                    <article class="ezy-hp-testimonial">
-                        <div class="ezy-hp-review-top"><span class="ezy-hp-review-avatar">J</span><span class="ezy-hp-review-source">G</span></div>
-                        <div class="ezy-hp-stars">⭐⭐⭐⭐⭐</div>
-                        <p>"Not only is the detail of teaching exceptional with the use of diagrams and explanations, but Ezy Keys brings genuine passion and patience to every lesson."</p>
-                        <div class="ezy-hp-author">— Janine (Google Review)</div>
-                    </article>
+                <div class="ezy-review-carousel" aria-label="Student Google reviews" aria-roledescription="carousel">
+                    <div class="ezy-review-track" id="ezy-review-track" tabindex="0" aria-label="Six complete student reviews. Swipe or use the review controls.">
+                        <article class="ezy-hp-testimonial ezy-review-slide" aria-label="Review 1 of 6">
+                            <div class="ezy-review-person"><span class="ezy-hp-review-avatar" aria-hidden="true">IS</span><div><h3>Irina Scheibli</h3><span class="ezy-review-label">Google review</span></div><span class="ezy-hp-review-source" aria-hidden="true">G</span></div>
+                            <div class="ezy-review-rating" aria-label="5 out of 5 stars"><span aria-hidden="true">★★★★★</span></div>
+                            <blockquote><p>Hi, I recomand  100% ezy keys and Sanjeev, the best instructor. He taught me how to drive correctly  and the safest way. Thank you Sanjeev.</p></blockquote>
+                            <a class="ezy-review-original" href="https://www.google.com/maps/contrib/116853377687776629641/reviews?hl=en" target="_blank" rel="noopener noreferrer">View reviewer on Google</a>
+                        </article>
+                        <article class="ezy-hp-testimonial ezy-review-slide" aria-label="Review 2 of 6">
+                            <div class="ezy-review-person"><span class="ezy-hp-review-avatar" aria-hidden="true">MC</span><div><h3>Mal Callaway</h3><span class="ezy-review-label">Google review</span></div><span class="ezy-hp-review-source" aria-hidden="true">G</span></div>
+                            <div class="ezy-review-rating" aria-label="5 out of 5 stars"><span aria-hidden="true">★★★★★</span></div>
+                            <blockquote><p>Sanjeev was wonderful in his instruction and guidance for my son&#x27;s driving tuition. Professional, organised and thorough.</p></blockquote>
+                            <a class="ezy-review-original" href="https://www.google.com/maps/contrib/104951191204100093527/reviews?hl=en" target="_blank" rel="noopener noreferrer">View reviewer on Google</a>
+                        </article>
+                        <article class="ezy-hp-testimonial ezy-review-slide" aria-label="Review 3 of 6">
+                            <div class="ezy-review-person"><span class="ezy-hp-review-avatar" aria-hidden="true">PD</span><div><h3>Prabath Dissanayake</h3><span class="ezy-review-label">Google review</span></div><span class="ezy-hp-review-source" aria-hidden="true">G</span></div>
+                            <div class="ezy-review-rating" aria-label="5 out of 5 stars"><span aria-hidden="true">★★★★★</span></div>
+                            <blockquote><p>Sanjeev is a great instructor and highly recommended as your driving instructor because of his teaching skills, patience, kindness and many other good qualities.</p></blockquote>
+                            <a class="ezy-review-original" href="https://www.google.com/maps/contrib/100076499975169911772/reviews?hl=en" target="_blank" rel="noopener noreferrer">View reviewer on Google</a>
+                        </article>
+                        <article class="ezy-hp-testimonial ezy-review-slide" aria-label="Review 4 of 6">
+                            <div class="ezy-review-person"><span class="ezy-hp-review-avatar" aria-hidden="true">st</span><div><h3>stacey tennant</h3><span class="ezy-review-label">Google review</span></div><span class="ezy-hp-review-source" aria-hidden="true">G</span></div>
+                            <div class="ezy-review-rating" aria-label="5 out of 5 stars"><span aria-hidden="true">★★★★★</span></div>
+                            <blockquote><p>Sanjeev was so kind and patient throughout all my lessons, very skilled teacher &amp; explained everything thoroughly to ensure I understood. Highly recommend!!</p></blockquote>
+                            <a class="ezy-review-original" href="https://www.google.com/maps/contrib/100379660080795882869/reviews?hl=en" target="_blank" rel="noopener noreferrer">View reviewer on Google</a>
+                        </article>
+                        <article class="ezy-hp-testimonial ezy-review-slide" aria-label="Review 5 of 6">
+                            <div class="ezy-review-person"><span class="ezy-hp-review-avatar" aria-hidden="true">HD</span><div><h3>Hudson Downes</h3><span class="ezy-review-label">Google review</span></div><span class="ezy-hp-review-source" aria-hidden="true">G</span></div>
+                            <div class="ezy-review-rating" aria-label="5 out of 5 stars"><span aria-hidden="true">★★★★★</span></div>
+                            <blockquote><p>Great instructor, helped me to confidently understand the road rules and regulations. Made it a Pleasant experience very easy to learn from.</p></blockquote>
+                            <a class="ezy-review-original" href="https://www.google.com/maps/contrib/103019470643846614203/reviews?hl=en" target="_blank" rel="noopener noreferrer">View reviewer on Google</a>
+                        </article>
+                        <article class="ezy-hp-testimonial ezy-review-slide" aria-label="Review 6 of 6">
+                            <div class="ezy-review-person"><span class="ezy-hp-review-avatar" aria-hidden="true">IB</span><div><h3>Isabella Baxter</h3><span class="ezy-review-label">Google review</span></div><span class="ezy-hp-review-source" aria-hidden="true">G</span></div>
+                            <div class="ezy-review-rating" aria-label="5 out of 5 stars"><span aria-hidden="true">★★★★★</span></div>
+                            <blockquote><p>Sanjeev is the best driving instructor! He’s very encouraging, knowledgeable and relaxed and will help you become a great driver!</p></blockquote>
+                            <a class="ezy-review-original" href="https://www.google.com/maps/contrib/108170541737109212272/reviews?hl=en" target="_blank" rel="noopener noreferrer">View reviewer on Google</a>
+                        </article>
+                    </div>
+                    <div class="ezy-review-controls">
+                        <button type="button" class="ezy-review-control" data-review-previous aria-controls="ezy-review-track">Previous</button>
+                        <div class="ezy-review-pagination"><div class="ezy-review-dots" aria-label="Review pages"></div><span class="ezy-review-position" aria-live="polite"></span></div>
+                        <button type="button" class="ezy-review-control" data-review-next aria-controls="ezy-review-track">Next</button>
+                    </div>
+                    <div class="ezy-review-footer"><button type="button" class="ezy-review-autoplay">Pause slider</button><a href="https://www.google.com/maps/place/Ezy+Keys+Driving+School/@-38.0495686,145.2654471,17z/data=!4m8!3m7!1s0x6ad143ac08fdc025:0x5f508bf61b4a073d!8m2!3d-38.0495686!4d145.2654471!9m1!1b1!16s%2Fg%2F11m_kj89sy?entry=ttu&amp;g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer">See all reviews on Google</a></div>
                 </div>
             </div>
         </section>
@@ -2254,6 +2376,15 @@
             </div>
         </section>
     </main>
+    <aside class="ezy-mobile-offer" hidden aria-label="90-minute lesson special offer">
+        <button type="button" class="ezy-mobile-offer-close" aria-label="Dismiss special offer">×</button>
+        <span class="ezy-mobile-offer-label">SPECIAL OFFER</span>
+        <h2>More time behind the wheel.</h2>
+        <p class="ezy-mobile-offer-duration">Single 90-minute driving lesson</p>
+        <div class="ezy-mobile-offer-price"><del>$120</del><strong>$90</strong><span>Save $30</span></div>
+        <a href="#packages" class="ezy-mobile-offer-link">View the $90 offer</a>
+    </aside>
+
     <footer class="ezy-hp-footer">
         <div class="ezy-hp-shell">© 2026 Ezy Keys Driving School • Serving Lynbrook, Lyndhurst, Hampton Park, Narre Warren South &amp; Cranbourne West • <a href="tel:0417545545">Call 0417 545 545</a></div>
     </footer>
@@ -2265,6 +2396,8 @@
     </div>
 
     <!-- ===================== JAVASCRIPT (STANDALONE) ===================== -->
+
+
     <script>
         function toggleOtherLocation(value) {
             const field = document.getElementById('otherLocationField');
@@ -2362,7 +2495,7 @@
         }
 
         const revealItems = document.querySelectorAll(
-            '.ezy-hp-heading, .ezy-hp-package, .ezy-hp-contact-card, .ezy-hp-form-card, .ezy-hp-feat-card, .ezy-hp-gallery-card, .ezy-hp-testimonial, .ezy-hp-stat-item, .ezy-hp-faq-item'
+            '.ezy-hp-heading, .ezy-hp-package, .ezy-hp-contact-card, .ezy-hp-form-card, .ezy-hp-feat-card, .ezy-hp-gallery-card, .ezy-hp-stat-item, .ezy-hp-faq-item'
         );
 
         if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -2383,6 +2516,132 @@
 
             revealItems.forEach(item => revealObserver.observe(item));
         }
+
+        // Keep both fine-print blocks open on desktop and initially collapsed on mobile.
+        const pricingMobile = window.matchMedia('(max-width: 780px)');
+        const termsBlocks = document.querySelectorAll('.ezy-pricing-terms');
+        function setPricingTerms() { termsBlocks.forEach(block => { block.open = !pricingMobile.matches; }); }
+        setPricingTerms();
+        pricingMobile.addEventListener('change', setPricingTerms);
+
+        // Accessible review carousel: full text, swipe support, and an explicit pause control.
+        const reviewTrack = document.querySelector('.ezy-review-track');
+        if (reviewTrack) {
+            const slides = [...reviewTrack.querySelectorAll('.ezy-review-slide')];
+            const previous = document.querySelector('[data-review-previous]');
+            const next = document.querySelector('[data-review-next]');
+            const dots = document.querySelector('.ezy-review-dots');
+            const position = document.querySelector('.ezy-review-position');
+            const autoplay = document.querySelector('.ezy-review-autoplay');
+            const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+            let paused = reducedMotion.matches;
+            let hovering = false;
+            let focusWithin = false;
+            let pageSize = 1;
+            function firstReview() {
+                const width = slides[0].getBoundingClientRect().width;
+                const gap = parseFloat(getComputedStyle(reviewTrack).columnGap) || 0;
+                return Math.max(0, Math.min(slides.length - pageSize, Math.round(reviewTrack.scrollLeft / (width + gap))));
+            }
+            function updateReviewControls() {
+                const first = firstReview();
+                previous.disabled = first === 0;
+                next.disabled = first >= slides.length - pageSize;
+                position.textContent = 'Reviews ' + (first + 1) + '–' + Math.min(first + pageSize, slides.length) + ' of ' + slides.length;
+                [...dots.children].forEach((dot, index) => { dot.setAttribute('aria-current', String(index === Math.min(Math.floor(first / pageSize), dots.children.length - 1))); });
+                autoplay.textContent = paused ? 'Play slider' : 'Pause slider';
+            }
+            function goToReview(index) {
+                const target = Math.max(0, Math.min(index, slides.length - pageSize));
+                reviewTrack.scrollTo({ left: target * (slides[0].getBoundingClientRect().width + (parseFloat(getComputedStyle(reviewTrack).columnGap) || 0)), behavior: reducedMotion.matches ? 'auto' : 'smooth' });
+            }
+            function sizeReviewCarousel() {
+                const newSize = window.innerWidth <= 780 ? 1 : window.innerWidth <= 1050 ? 2 : 3;
+                if (pageSize !== newSize || !dots.children.length) {
+                    pageSize = newSize;
+                    dots.replaceChildren();
+                    for (let page = 0; page < Math.ceil(slides.length / pageSize); page++) {
+                        const dot = document.createElement('button');
+                        dot.type = 'button';
+                        dot.setAttribute('aria-label', 'Show review page ' + (page + 1));
+                        dot.addEventListener('click', () => { paused = true; goToReview(page * pageSize); updateReviewControls(); });
+                        dots.append(dot);
+                    }
+                }
+                updateReviewControls();
+            }
+            previous.addEventListener('click', () => { paused = true; goToReview(firstReview() - pageSize); updateReviewControls(); });
+            next.addEventListener('click', () => { paused = true; goToReview(firstReview() + pageSize); updateReviewControls(); });
+            autoplay.addEventListener('click', () => { paused = !paused; updateReviewControls(); });
+            reviewTrack.addEventListener('scroll', updateReviewControls, { passive: true });
+            reviewTrack.addEventListener('touchstart', () => { paused = true; updateReviewControls(); }, { passive: true });
+            reviewTrack.addEventListener('keydown', event => {
+                if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+                    event.preventDefault(); paused = true;
+                    goToReview(firstReview() + (event.key === 'ArrowRight' ? pageSize : -pageSize));
+                    updateReviewControls();
+                }
+            });
+            const carousel = reviewTrack.closest('.ezy-review-carousel');
+            carousel.addEventListener('mouseenter', () => { hovering = true; });
+            carousel.addEventListener('mouseleave', () => { hovering = false; });
+            carousel.addEventListener('focusin', () => { focusWithin = true; });
+            carousel.addEventListener('focusout', event => { focusWithin = carousel.contains(event.relatedTarget); });
+            window.addEventListener('resize', sizeReviewCarousel);
+            reducedMotion.addEventListener('change', () => { if (reducedMotion.matches) paused = true; updateReviewControls(); });
+            sizeReviewCarousel();
+            setInterval(() => {
+                const box = reviewTrack.getBoundingClientRect();
+                if (!paused && !hovering && !focusWithin && !document.hidden && box.top < window.innerHeight && box.bottom > 0) {
+                    const first = firstReview();
+                    goToReview(first >= slides.length - pageSize ? 0 : first + pageSize);
+                }
+            }, 8000);
+        }
+
+        // A mobile-only offer appears once per session, then dismisses after eight seconds.
+        const mobileOffer = document.querySelector('.ezy-mobile-offer');
+        if (mobileOffer) {
+            let offerShown = false;
+            let showOfferTimer;
+            let hideOfferTimer;
+            let offerReturnFocus;
+            const offerSessionKey = 'ezy90OfferShown-v1';
+            function offerAlreadySeen() { try { return sessionStorage.getItem(offerSessionKey) === '1'; } catch { return offerShown; } }
+            function dismissMobileOffer() {
+                clearTimeout(hideOfferTimer);
+                const restoreFocus = mobileOffer.contains(document.activeElement);
+                mobileOffer.hidden = true;
+                if (restoreFocus && offerReturnFocus && offerReturnFocus.isConnected) offerReturnFocus.focus({ preventScroll: true });
+            }
+            function scheduleMobileOffer() {
+                clearTimeout(showOfferTimer);
+                if (!pricingMobile.matches) { dismissMobileOffer(); return; }
+                if (offerAlreadySeen() || offerShown || document.hidden) return;
+                showOfferTimer = setTimeout(() => {
+                    if (!pricingMobile.matches || document.hidden || offerAlreadySeen() || document.activeElement.closest('#bookingForm')) return;
+                    offerShown = true;
+                    try { sessionStorage.setItem(offerSessionKey, '1'); } catch {}
+                    offerReturnFocus = document.activeElement;
+                    mobileOffer.hidden = false;
+                    hideOfferTimer = setTimeout(dismissMobileOffer, 8000);
+                }, 2300);
+            }
+            mobileOffer.querySelector('button').addEventListener('click', dismissMobileOffer);
+            mobileOffer.addEventListener('mouseenter', () => clearTimeout(hideOfferTimer));
+            mobileOffer.addEventListener('focusin', () => clearTimeout(hideOfferTimer));
+            mobileOffer.querySelector('a').addEventListener('click', () => {
+                dismissMobileOffer();
+                const featured = document.querySelector('.ezy-hp-package-featured');
+                featured.classList.add('ezy-offer-highlight');
+                setTimeout(() => featured.classList.remove('ezy-offer-highlight'), 3000);
+            });
+            document.addEventListener('keydown', event => { if (event.key === 'Escape' && !mobileOffer.hidden) dismissMobileOffer(); });
+            document.addEventListener('visibilitychange', () => { if (document.hidden) dismissMobileOffer(); else scheduleMobileOffer(); });
+            pricingMobile.addEventListener('change', scheduleMobileOffer);
+            scheduleMobileOffer();
+        }
+
     </script>
 
 </body>
